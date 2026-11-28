@@ -40,7 +40,7 @@
               "id": "agents",
               "type": "block",
               "content": {
-                "mod": "agents-tree"
+                "mod": "subagents"
               },
               "size": {
                 "weight": 1

@@ -1,4 +1,4 @@
-# Agents tree
+# Subagents
 
 A Herdr mod: the agents list in the sidebar, with each agent's sub-agents, Claude Code subagents and long-running background commands nested under it. Clicking a Claude Code subagent opens its transcript, followed live, in a peek over its agent's tab.
 
@@ -19,8 +19,8 @@ A Herdr mod: the agents list in the sidebar, with each agent's sub-agents, Claud
 2. Copy the mod into Herdr's mods folder:
 
    ```bash
-   mkdir -p ~/.config/herdr-app/mods/agents-tree
-   cp mods/agents-tree/main.js mods/agents-tree/mod.json ~/.config/herdr-app/mods/agents-tree/
+   mkdir -p ~/.config/herdr-app/mods/subagents
+   cp mods/subagents/main.js mods/subagents/mod.json ~/.config/herdr-app/mods/subagents/
    ```
 
 3. Copy the layout that shows this mod in place of Herdr's own agents list:
@@ -32,10 +32,10 @@ A Herdr mod: the agents list in the sidebar, with each agent's sub-agents, Claud
 4. Check that the mod loads:
 
    ```bash
-   (cd ~/.config/herdr-app && herdr-app check mods/agents-tree)
+   (cd ~/.config/herdr-app && herdr-app check mods/subagents)
    ```
 
-   It prints `check passed: mods/agents-tree`.
+   It prints `check passed: mods/subagents`.
 
 5. Switch Herdr to the new layout. Press `Ctrl+Shift+L` until the window shows it, or run:
 
@@ -61,7 +61,7 @@ Pull and copy the files again (steps 2 and 3). Herdr reloads a changed mod withi
 
 ```bash
 git pull
-cp mods/agents-tree/main.js mods/agents-tree/mod.json ~/.config/herdr-app/mods/agents-tree/
+cp mods/subagents/main.js mods/subagents/mod.json ~/.config/herdr-app/mods/subagents/
 cp layouts/main-tree.json ~/.config/herdr-app/layouts/
 ```
 
@@ -69,11 +69,11 @@ cp layouts/main-tree.json ~/.config/herdr-app/layouts/
 
 ```bash
 herdr-app do layout.switch '{"name":"main"}'
-rm -r ~/.config/herdr-app/mods/agents-tree ~/.config/herdr-app/layouts/main-tree.json
+rm -r ~/.config/herdr-app/mods/subagents ~/.config/herdr-app/layouts/main-tree.json
 ```
 
 ## Notes
 
-- Herdr loads the mod from `~/.config/herdr-app/mods/agents-tree/`, not from this repository. Edit it here and copy it over, or edit it there and copy it back before committing.
+- Herdr loads the mod from `~/.config/herdr-app/mods/subagents/`, not from this repository. Edit it here and copy it over, or edit it there and copy it back before committing.
 - Subagent rows and transcripts read Claude Code's own files under `~/.claude/` (`sessions/<pid>.json`, and `meta.json` and `.jsonl` files under `projects/*/<session>/subagents/`). Their format is undocumented and can change in any Claude Code release.
 - Nesting needs the terminal's foreground process to be `claude` itself; a wrapper script in front of it puts all subagent rows directly under the terminal.
