@@ -1,3 +1,6 @@
+// Based on the agents mod that ships with Herdr (Apache-2.0), changed to nest Claude Code subagents
+// and background tasks under their agent and to show subagent transcripts.
+
 // Agents in grouped or priority views; parents take their most urgent sub-agent's place.
 // A viewed done agent stays in Done until left.
 
