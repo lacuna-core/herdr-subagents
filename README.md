@@ -12,7 +12,7 @@ A Herdr mod: the agents list in the sidebar, with each agent's sub-agents, Claud
 Paste this into Claude Code or another coding agent:
 
 ```
-Install the herdr subagents mod using the instructions at https://github.com/lacuna-core/herdr-subagents/blob/main/INSTALL.md
+Install the herdr subagents mod using the instructions at https://raw.githubusercontent.com/lacuna-core/herdr-subagents/main/INSTALL.md
 ```
 
 The agent checks the requirements, backs up an earlier install, copies the files, checks the mod and switches Herdr to its layout. To update, paste the same line again.
