@@ -116,6 +116,10 @@ case "$(cat /proc/$a/comm)" in
   done;;
 esac; true`;
 
+// An exec started while the layout switches can go unanswered, which would stall the loop for good: give each
+// lookup 3 s, resolving to null after that.
+const execFor = (cx, command, args, options) => Promise.race([exec(command, args, options).catch(() => null), cx.sleep(3000).then(() => null)]);
+
 // The agent's icon from the app's program table: a one-color glyph or a picture.
 function icon(p, size, color) {
   if (!p?.icon) return null;
@@ -134,26 +138,38 @@ export default class Agents extends View {
     cx.timer.every(30000, (cx) => cx.notify());
     this.recs = new Map();
     this.meta = {};
-    // Records come live with terminals(); the loop only waits on meta.json lookups.
+    this.startPolling(cx);
+    // A copy started by switching back to this layout gets a loop that never moves on, while its timers run:
+    // a loop quiet for 5 s is replaced.
+    cx.timer.every(1000, (cx) => {
+      if (Date.now() - this.beat > 5000) this.startPolling(cx);
+    });
+  }
+
+  // Records come live with terminals(); the loop only waits on meta.json lookups. A newer loop ends the older one.
+  startPolling(cx) {
+    const gen = (this.gen = (this.gen ?? 0) + 1);
+    this.beat = Date.now();
     cx.spawn(async (cx) => {
-      for (;;) {
-        await this.poll().catch(() => {});
+      while (gen === this.gen) {
+        await this.poll(cx).catch(() => {});
+        this.beat = Date.now();
         cx.notify();
         await cx.sleep(1000);
       }
     });
   }
 
-  async poll() {
+  async poll(cx) {
     const recs = new Map();
     for (const t of terminals()) {
-      const tasks = await this.loadTasks(t);
+      const tasks = await this.loadTasks(cx, t);
       const ids = Object.keys(t.records ?? {});
       if (!ids.length) {
         if (tasks.length) recs.set(t.address, tasks);
         continue;
       }
-      if (ids.some((id) => !(id in this.meta))) await this.loadMeta(t.address, t.foreground?.pid, ids);
+      if (ids.some((id) => !(id in this.meta))) await this.loadMeta(cx, t.address, t.foreground?.pid, ids);
       const rows = new Map();
       // Live records, plus every ancestor that is waiting on one of them.
       const add = (id, r) => {
@@ -170,12 +186,12 @@ export default class Agents extends View {
     this.recs = recs;
   }
 
-  async loadTasks(t) {
+  async loadTasks(cx, t) {
     const f = t.foreground;
     const names = [f?.name, ...(f?.argv ?? [])].map((w) => String(w ?? "").split("/").pop());
     if (!f?.pid || !names.some((n) => ["claude", "agy", "pi", "opencode"].includes(n))) return [];
     const on = t.address.includes("/") ? t.address.split("/")[0] : null;
-    const r = await exec("sh", ["-c", TASKS, "sh", String(f.pid)], { on }).catch(() => null);
+    const r = await execFor(cx, "sh", ["-c", TASKS, "sh", String(f.pid)], { on });
     return [...(r?.stdout ?? "").matchAll(/^(\d+)\t(.*)$/gm)].map((m) => ({
       address: `${t.address}#task-${m[1]}`,
       name: m[2].trim().split(/\s+/).map((w) => (w.startsWith("/") ? w.split("/").pop() : w)).join(" "),
@@ -185,11 +201,12 @@ export default class Agents extends View {
     }));
   }
 
-  async loadMeta(addr, pid, ids) {
-    for (const id of ids) this.meta[id] ??= null;
-    if (!pid) return;
+  // Ids are marked as looked up only once a lookup answers, so one that timed out is tried again.
+  async loadMeta(cx, addr, pid, ids) {
     const on = addr.includes("/") ? addr.split("/")[0] : null;
-    const r = await exec("sh", ["-c", META, "sh", String(pid)], { on });
+    const r = pid ? await execFor(cx, "sh", ["-c", META, "sh", String(pid)], { on }) : { stdout: "" };
+    if (!r) return;
+    for (const id of ids) this.meta[id] ??= null;
     for (const m of r.stdout.matchAll(/agent-([^./]+)\.meta\.json:(\{.*\})$/gm)) {
       try {
         const j = JSON.parse(m[2]);
