@@ -26,7 +26,7 @@ A Herdr mod: the agents list in the sidebar, with each agent's sub-agents, Claud
 3. Copy the layout that shows this mod in place of Herdr's own agents list:
 
    ```bash
-   cp layouts/main-tree.json ~/.config/herdr-app/layouts/
+   cp layouts/subagents.json ~/.config/herdr-app/layouts/
    ```
 
 4. Check that the mod loads:
@@ -40,7 +40,7 @@ A Herdr mod: the agents list in the sidebar, with each agent's sub-agents, Claud
 5. Switch Herdr to the new layout. Press `Ctrl+Shift+L` until the window shows it, or run:
 
    ```bash
-   herdr-app do layout.switch '{"name":"main-tree"}'
+   herdr-app do layout.switch '{"name":"subagents"}'
    ```
 
    Herdr remembers the shown layout, so this is needed only once.
@@ -62,14 +62,14 @@ Pull and copy the files again (steps 2 and 3). Herdr reloads a changed mod withi
 ```bash
 git pull
 cp mods/subagents/main.js mods/subagents/mod.json ~/.config/herdr-app/mods/subagents/
-cp layouts/main-tree.json ~/.config/herdr-app/layouts/
+cp layouts/subagents.json ~/.config/herdr-app/layouts/
 ```
 
 ## Uninstall
 
 ```bash
 herdr-app do layout.switch '{"name":"main"}'
-rm -r ~/.config/herdr-app/mods/subagents ~/.config/herdr-app/layouts/main-tree.json
+rm -r ~/.config/herdr-app/mods/subagents ~/.config/herdr-app/layouts/subagents.json
 ```
 
 ## Notes
