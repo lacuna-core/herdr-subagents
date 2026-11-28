@@ -2,8 +2,6 @@
 
 You are installing the `subagents` Herdr mod for the person you are working with. Follow these steps in order, run every command yourself, and report what you did at the end. Stop and ask the person when a step fails or a check does not match.
 
-This repository is private: read it with `gh` or `git` (authenticated as the person), not with a web fetch.
-
 ## 1. Check the requirements
 
 ```bash
@@ -20,7 +18,7 @@ command -v jq || echo "jq missing"
 
 ```bash
 SRC=$(mktemp -d)/herdr-subagents
-gh repo clone lacuna-core/herdr-subagents "$SRC" -- --depth 1
+git clone --depth 1 https://github.com/lacuna-core/herdr-subagents.git "$SRC"
 ls "$SRC/mods/subagents" "$SRC/layouts"
 ```
 

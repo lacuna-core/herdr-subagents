@@ -9,7 +9,7 @@ A Herdr mod: the agents list in the sidebar, with each agent's sub-agents, Claud
 
 ## Install with Claude Code
 
-Paste this into Claude Code (or another coding agent with access to this repository through `gh`):
+Paste this into Claude Code or another coding agent:
 
 ```
 Install the herdr subagents mod using the instructions at https://github.com/lacuna-core/herdr-subagents/blob/main/INSTALL.md
@@ -22,7 +22,7 @@ The agent checks the requirements, backs up an earlier install, copies the files
 1. Clone this repository:
 
    ```bash
-   git clone git@github.com:lacuna-core/herdr-subagents.git
+   git clone https://github.com/lacuna-core/herdr-subagents.git
    cd herdr-subagents
    ```
 
@@ -87,3 +87,7 @@ rm -r ~/.config/herdr-app/mods/subagents ~/.config/herdr-app/layouts/subagents.j
 - Herdr loads the mod from `~/.config/herdr-app/mods/subagents/`, not from this repository. Edit it here and copy it over, or edit it there and copy it back before committing.
 - Subagent rows and transcripts read Claude Code's own files under `~/.claude/` (`sessions/<pid>.json`, and `meta.json` and `.jsonl` files under `projects/*/<session>/subagents/`). Their format is undocumented and can change in any Claude Code release.
 - Nesting needs the terminal's foreground process to be `claude` itself; a wrapper script in front of it puts all subagent rows directly under the terminal.
+
+## License
+
+[Apache-2.0](LICENSE). `mods/subagents/main.js` is based on the agents mod that ships with Herdr (Apache-2.0).
