@@ -1,0 +1,9 @@
+{
+  "place": "none",
+  "title": "Agents tree",
+  "cloned_from": {
+    "name": "agents",
+    "version": "0.1.13"
+  },
+  "description": "Agents list with Claude Code subagents and background tasks of Claude Code, Antigravity, pi and opencode nested under their agent"
+}
