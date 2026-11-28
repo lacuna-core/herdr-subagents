@@ -7,7 +7,17 @@ A Herdr mod: the agents list in the sidebar, with each agent's sub-agents, Claud
 - [Herdr](https://github.com/herdrdev/herdr-app) (`herdr-app` and `hc`). Tested with herdr-app 0.1.18, hc 0.1.22 and Claude Code 2.1.326.
 - `jq` for a readable transcript (`brew install jq`). Without it the transcript shows Claude Code's raw JSON lines.
 
-## Install
+## Install with Claude Code
+
+Paste this into Claude Code (or another coding agent with access to this repository through `gh`):
+
+```
+Install the herdr subagents mod using the instructions at https://github.com/lacuna-core/herdr-subagents/blob/main/INSTALL.md
+```
+
+The agent checks the requirements, backs up an earlier install, copies the files, checks the mod and switches Herdr to its layout. To update, paste the same line again.
+
+## Install by hand
 
 1. Clone this repository:
 
